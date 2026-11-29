@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind - Document Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">D</div>
+            <div>
+                <h2>DocuMind</h2>
+                <span>Document Management</span>
+            </div>
+        </div>
+
+        <nav>
+    <a href="#" class="active" onclick="showDashboard()">Dashboard</a>
+    <a href="#" onclick="showDocuments()">Documents</a>
+    <a href="#" onclick="showPeople()">People</a>
+    <a href="#" onclick="showReports()">Reports</a>
+</nav>
+        <div class="sidebar-bottom">
+            <a href="#">Settings</a>
+            <a href="#">Help & Support</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1>Document Dashboard</h1>
+                <p>Manage and organize your documents in one place.</p>
+            </div>
+
+            <button class="add-btn" onclick="openUploadModal()">
+                + Add New Document
+            </button>
+        </header>
+
+        <!-- Search -->
+        <section class="search-section">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search documents by title, person or type..."
+                onkeyup="searchDocuments()">
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">📄</div>
+                <div>
+                    <span>Total Documents</span>
+                    <h2 id="totalDocuments">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👤</div>
+                <div>
+                    <span>People</span>
+                    <h2 id="totalPeople">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📁</div>
+                <div>
+                    <span>Document Types</span>
+                    <h2 id="totalTypes">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Documents -->
+        <section class="documents-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Document Vault</h2>
+                    <p>All your uploaded documents</p>
+                </div>
+
+                <button onclick="loadDocuments()" class="refresh-btn">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div id="documentList" class="document-grid">
+                <div class="loading">Loading documents...</div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- Upload Modal -->
+<div id="uploadModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Add New Document</h2>
+            <button onclick="closeUploadModal()">×</button>
+        </div>
+
+        <form id="uploadForm">
+
+            <label>Document Title</label>
+            <input
+                type="text"
+                id="title"
+                placeholder="Enter document title"
+                required>
+
+            <label>Person Name</label>
+            <input
+                type="text"
+                id="personName"
+                placeholder="Enter person's name"
+                required>
+
+            <label>Document Type</label>
+            <select id="documentType" required>
+                <option value="">Select document type</option>
+                <option>Identity Document</option>
+                <option>Educational Certificate</option>
+                <option>Address Proof</option>
+                <option>Bank Document</option>
+                <option>Medical Document</option>
+                <option>Other</option>
+            </select>
+
+            <label>Select File</label>
+            <input type="file" id="file" required>
+
+            <button type="submit" class="upload-btn">
+                Upload Document
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

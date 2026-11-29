@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DocuMind - Document Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ======================================================
+     SIDEBAR
+     ====================================================== -->
+
+<div class="sidebar">
+
+    <h2>DocuMind</h2>
+
+    <nav>
+
+        <a href="#" class="active"
+           onclick="showPage('dashboardPage', this)">
+            Dashboard
+        </a>
+
+        <a href="#"
+           onclick="showPage('documentsPage', this)">
+            Documents
+        </a>
+
+        <a href="#"
+           onclick="showPage('peoplePage', this)">
+            People
+        </a>
+
+        <a href="#"
+           onclick="showPage('reportsPage', this)">
+            Reports
+        </a>
+
+        <a href="#"
+           onclick="showPage('settingsPage', this)">
+            Settings
+        </a>
+
+        <a href="#"
+           onclick="showPage('helpPage', this)">
+            Help & Support
+        </a>
+
+    </nav>
+
+</div>
+
+
+<!-- ======================================================
+     MAIN CONTENT
+     ====================================================== -->
+
+<div class="main-content">
+
+
+<!-- ======================================================
+     TOPBAR
+     ====================================================== -->
+
+<header class="topbar">
+
+    <div>
+
+        <h1 id="pageTitle">
+            Dashboard
+        </h1>
+
+        <p>
+            Manage your documents easily and securely
+        </p>
+
+    </div>
+
+</header>
+
+
+<!-- ======================================================
+     DASHBOARD
+     ====================================================== -->
+
+<section id="dashboardPage">
+
+    <h2 class="page-title">
+        Welcome to DocuMind
+    </h2>
+
+    <p class="page-subtitle">
+        Your centralized document management dashboard.
+    </p>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <h3>
+                Total Documents
+            </h3>
+
+            <p id="totalDocuments">
+                0
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                People
+            </h3>
+
+            <p id="totalPeople">
+                0
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                Document Types
+            </h3>
+
+            <p id="totalTypes">
+                0
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                Storage Files
+            </h3>
+
+            <p id="totalFiles">
+                0
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="dashboard-section">
+
+        <h2>
+            Quick Actions
+        </h2>
+
+        <div class="document-actions">
+
+            <button
+                class="primary-btn"
+                onclick="openUploadModal()">
+                + Add New Document
+            </button>
+
+            <button
+                class="primary-btn"
+                onclick="showPage('documentsPage')">
+                View Documents
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECENT DOCUMENTS -->
+
+    <div class="dashboard-section">
+
+        <h2>
+            Recent Documents
+        </h2>
+
+        <div id="recentDocuments">
+            Loading documents...
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     DOCUMENTS
+     ====================================================== -->
+
+<section id="documentsPage"
+         style="display:none;">
+
+    <div class="documents-header">
+
+        <div>
+
+            <h2 class="page-title">
+                Documents
+            </h2>
+
+            <p class="page-subtitle">
+                View, manage and organize your documents.
+            </p>
+
+        </div>
+
+
+        <button
+            class="primary-btn"
+            onclick="openUploadModal()">
+
+            + Add New Document
+
+        </button>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-container">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search documents by title or person..."
+            onkeyup="searchDocuments()">
+
+    </div>
+
+
+    <!-- DOCUMENT LIST -->
+
+    <div id="documentList">
+
+        Loading documents...
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     PEOPLE
+     ====================================================== -->
+
+<section id="peoplePage"
+         style="display:none;">
+
+    <h2 class="page-title">
+        People
+    </h2>
+
+    <p class="page-subtitle">
+        People associated with your documents.
+    </p>
+
+    <div id="peopleList"
+         class="people-grid">
+
+        Loading people...
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     REPORTS
+     ====================================================== -->
+
+<section id="reportsPage"
+         style="display:none;">
+
+    <h2 class="page-title">
+        Reports
+    </h2>
+
+    <p class="page-subtitle">
+        Overview of your document collection.
+    </p>
+
+
+    <div class="report-card">
+
+        <h3>
+            Document Summary
+        </h3>
+
+        <p id="reportSummary">
+            Loading report...
+        </p>
+
+    </div>
+
+
+    <div class="report-card">
+
+        <h3>
+            Document Types
+        </h3>
+
+        <p id="documentTypeReport">
+            Loading document types...
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     SETTINGS
+     ====================================================== -->
+
+<section id="settingsPage"
+         style="display:none;">
+
+    <h2 class="page-title">
+        Settings
+    </h2>
+
+    <p class="page-subtitle">
+        Manage your DocuMind application settings.
+    </p>
+
+
+    <div class="settings-card">
+
+        <h3>
+            Application
+        </h3>
+
+        <p>
+            DocuMind Document Management System
+        </p>
+
+        <br>
+
+        <p>
+            Backend:
+            Spring Boot
+        </p>
+
+        <p>
+            Database:
+            MySQL
+        </p>
+
+        <p>
+            Frontend:
+            HTML, CSS and JavaScript
+        </p>
+
+    </div>
+
+
+    <div class="settings-card">
+
+        <h3>
+            Storage
+        </h3>
+
+        <p>
+            Uploaded documents are stored securely
+            through the DocuMind backend.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     HELP
+     ====================================================== -->
+
+<section id="helpPage"
+         style="display:none;">
+
+    <h2 class="page-title">
+        Help & Support
+    </h2>
+
+    <p class="page-subtitle">
+        Learn how to use DocuMind.
+    </p>
+
+
+    <div class="help-card">
+
+        <h3>
+            How to add a document
+        </h3>
+
+        <p>
+            Open Documents and click
+            <strong>Add New Document</strong>.
+            Enter the required information and
+            select your file.
+        </p>
+
+    </div>
+
+
+    <div class="help-card">
+
+        <h3>
+            How to edit a document
+        </h3>
+
+        <p>
+            Open Documents and click the
+            <strong>Edit</strong> button.
+            Update the information and select
+            Save Changes.
+        </p>
+
+    </div>
+
+
+    <div class="help-card">
+
+        <h3>
+            How to view a document
+        </h3>
+
+        <p>
+            Click the <strong>View</strong> button
+            on any uploaded document.
+        </p>
+
+    </div>
+
+
+    <div class="help-card">
+
+        <h3>
+            How to delete a document
+        </h3>
+
+        <p>
+            Click the <strong>Delete</strong> button
+            on the document you want to remove.
+        </p>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- ======================================================
+     UPLOAD MODAL
+     ====================================================== -->
+
+<div id="uploadModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <span class="close"
+              onclick="closeUploadModal()">
+            &times;
+        </span>
+
+
+        <h2>
+            Add New Document
+        </h2>
+
+
+        <form id="uploadForm">
+
+            <label>
+                Document Title
+            </label>
+
+            <input
+                type="text"
+                id="documentTitle"
+                required>
+
+
+            <label>
+                Person Name
+            </label>
+
+            <input
+                type="text"
+                id="personName"
+                required>
+
+
+            <label>
+                Document Type
+            </label>
+
+            <select
+                id="documentType"
+                required>
+
+                <option value="">
+                    Select document type
+                </option>
+
+                <option value="Identity Document">
+                    Identity Document
+                </option>
+
+                <option value="Education">
+                    Education
+                </option>
+
+                <option value="Certificate">
+                    Certificate
+                </option>
+
+                <option value="Report">
+                    Report
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <label>
+                Select File
+            </label>
+
+            <input
+                type="file"
+                id="documentFile"
+                required>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeUploadModal()">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="save-btn"
+                    onclick="uploadDocument()">
+
+                    Upload Document
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================================
+     EDIT MODAL
+     ====================================================== -->
+
+<div id="editModal"
+     class="modal">
+
+    <div class="modal-content">
+
+        <span class="close"
+              onclick="closeEditModal()">
+            &times;
+        </span>
+
+
+        <h2>
+            Edit Document
+        </h2>
+
+
+        <form id="editForm">
+
+            <input
+                type="hidden"
+                id="editId">
+
+
+            <label>
+                Document Title
+            </label>
+
+            <input
+                type="text"
+                id="editTitle"
+                required>
+
+
+            <label>
+                Person Name
+            </label>
+
+            <input
+                type="text"
+                id="editPersonName"
+                required>
+
+
+            <label>
+                Document Type
+            </label>
+
+            <select
+                id="editDocumentType"
+                required>
+
+                <option value="Identity Document">
+                    Identity Document
+                </option>
+
+                <option value="Education">
+                    Education
+                </option>
+
+                <option value="Certificate">
+                    Certificate
+                </option>
+
+                <option value="Report">
+                    Report
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeEditModal()">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="save-btn"
+                    onclick="updateDocument()">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
